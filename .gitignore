@@ -1,0 +1,49 @@
+# 실제 연구 데이터 — 비공개
+FT_features_ALL.csv
+RT_features_ALL.csv
+*_features_ALL.csv
+
+# 실험 출력 (재현 가능하므로 추적 불필요)
+FT_ann_wear_out*/
+RT_ann_wear_out*/
+*.joblib
+
+# 통계 파일 (실제 데이터 기반이므로 비공개)
+benchmark/_column_stats.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# 보고서 초안 (최종본만 report/ 에 보관)
+*.draft.pdf
+
+# 강의 자료 (저작권)
+*.html
+04-decorator/
+Lecture.md
+
+# 임시 실행 출력
+results/_validate_before_run/
+results/_bench_before_run/
+results/_bench_after_run/
+results/_profile_before_run/
+
+# 과제 계획·분석 문서 (제출물 아님)
+Plan.md
+Step.md
+think.md
+Checklist.md
