@@ -1,0 +1,14 @@
+== 측정 환경 ==
+OS:            Windows 11 AMD64
+Python:        3.12.9 (tags/v3.12.9:fdb8142, Feb  4 2025, 15:27:58) [MSC v.1942 64 bit (AMD64)]
+NumPy:         2.2.6
+Pandas:        2.3.3
+scikit-learn:  1.7.2
+joblib:        1.5.2
+CPU:           Intel64 Family 6 Model 140 Stepping 1, GenuineIntel
+
+== 입력 데이터 ==
+CSV:           FT_features_ALL.csv
+데이터 shape:   전체=(32, 178), train=(22, 176), test=(10, 176)
+Seed:          42
+Warm-up:       있음 (각 측정 전 1회)

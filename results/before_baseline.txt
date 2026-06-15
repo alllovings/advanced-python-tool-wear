@@ -1,0 +1,62 @@
+BEFORE BASELINE PROFILING RESULTS
+============================================================
+CSV: FT_features_ALL.csv
+데이터 shape: 전체=(32, 178), train=(22, 176), test=(10, 176)
+피처 수: 176, TOP_K=20, PROCESS_COL=None
+
+== 실행 시간 ==
+총 파이프라인 시간 (전체): 49.119s
+  all_unweighted fit:           0.3966s
+  pearson_top20_unweighted fit: 0.3938s
+  pearson_top20_weighted fit:   0.5068s
+  random×100 fit mean:          0.4456s/run
+  random×100 fit std:           0.2222s
+
+== 메모리 ==
+Peak memory (tracemalloc): 1,730,288 bytes  (1689.7 KB ≈ 1.69 MB)
+random_preds 누적 (100 arrays): 8,000 bytes (7.81 KB)
+  단일 pred array: shape=(10,), dtype=float64, 80 bytes
+
+== compute_pearson() 호출 횟수 ==
+총 호출 횟수: 2528
+  all_unweighted:           176회  (전체 피처 수, PROCESS_COL=None → __global__ 1그룹)
+  pearson_top20_unweighted: 176회  (전체 피처 수)
+  pearson_top20_weighted:   176회  (전체 피처 수)
+  random×100:               2000회 (run당 TOP_K=20 피처만)
+
+== 예측 지표 (검증용, After 비교 기준) ==
+  all_unweighted:           r2=기록필요, rmse=기록필요, mae=기록필요
+  pearson_top20_unweighted: r2=기록필요, rmse=기록필요, mae=기록필요
+  pearson_top20_weighted:   r2=기록필요, rmse=기록필요, mae=기록필요
+  random mean:              r2=기록필요
+
+[NOTE] 위 예측 지표는 After 검증 시 np.allclose(rtol=1e-7)로 비교 필요
+
+== PROCESS_COL 확인 ==
+  PROCESS_COL: None  → transform() 행 단위 for 루프가 __global__ 단일 모델만 사용
+                     → 행렬 슬라이싱 벡터화 안전 (모든 행이 동일 process_models_['__global__'] 참조)
+
+== 프로파일링 환경 ==
+  측정 도구: tracemalloc (peak), time.perf_counter() (벽시계)
+  warm-up: 없음 (cold run, 1회 측정)
+  seed: 42, random baseline seeds: 0~99
+
+== 코드 구조 지표 ==
+Before: 1 파일, 683 줄, main() = 235 줄
+After:  5 파일, 722 줄 (분리 보일러플레이트 포함)
+  config.py: 48줄
+  decorators.py: 46줄
+  selector.py: 182줄
+  experiment.py: 343줄
+  main.py: 103줄 (main() 함수 92줄)
+main() 감소: 235 -> 92줄 (61% 감소)
+FT->RT 수정 범위: CONFIG dict 2곳 -> ExperimentConfig(csv_path=...) 1인수
+
+== 벤치마크 핵심 수치 ==
+compute_pearson 176회: 4.42ms -> 0.36ms (12.5x 가속)
+random_preds 100회 peak memory: 43,264B -> 656B (66x 감소)
+transform() n=2000: 920ms -> 1.07ms (861x 가속)
+전체 파이프라인 (30회 mean): 160.2ms -> 123.2ms (1.30x 가속)
+@timed 오버헤드: 1.06 us/call
+@log_run 오버헤드: 0.69 us/call
+@validate_inputs 오버헤드: 7.75 us/call (DataFrame isinstance check)
