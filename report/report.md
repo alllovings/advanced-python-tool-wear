@@ -1,8 +1,8 @@
 # Advanced Python Programming — Final Assignment Report
 
-**Student:** [학번 이름 직접 입력]  
-**Date:** 2026-06-15  
-**Code Repository:** [GitHub URL — 제출 전 입력]
+**Student:** 2022650117 이은지  
+**Date:** 2026-06-17  
+**Code Repository:** https://github.com/alllovings/advanced-python-tool-wear
 
 ---
 
