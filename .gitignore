@@ -47,3 +47,16 @@ Plan.md
 Step.md
 think.md
 Checklist.md
+
+# Claude Code 작업용 파일 (제출물 아님)
+CLAUDE.md
+Code_Explain.md
+redate_commits.py
+Advanced Python Programming_Final Assignment.md
+
+# 루트에 중복된 원본 스크립트 (정본은 src/before/ 에 있음)
+/train_ann_wear_all_vs_top20_randomavg.py
+
+# 제출용 압축물 (학교 제출 시스템에 직접 업로드, git에는 불필요)
+제출물/
+*_이은지.zip
